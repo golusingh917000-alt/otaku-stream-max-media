@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OtakuStream Pro</title>
+<style>
+• { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+body { background-color: #0b0c10; color: #ffffff; overflow-x: hidden; padding-bottom: 40px; }
+.navbar { position: sticky; top: 0; z-index: 100; background: rgba(11, 12, 16, 0.95); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1f222a; }
+.logo { font-size: 20px; font-weight: 900; color: #ff6b00; letter-spacing: 1px; }
+.logo span { color: #ffffff; }
+.badge { background: #ff6b00; color: #000; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+.hero { position: relative; width: 100%; height: 240px; background: #16181f center/cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #0b0c10 10%, rgba(11,12,16,0.25) 65%, rgba(11,12,16,0.7)); }
+.hero-content { position: relative; z-index: 2; }
+.hero-tag { color: #ff6b00; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.hero-title { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+.hero-meta { font-size: 12px; color: #b0b3b8; margin-bottom: 12px; }
+.hero-btn { background: #ff6b00; color: #000; border: none; padding: 10px 20px; font-size: 14px; font-weight: 800; border-radius: 6px; cursor: pointer; }
+.section { padding: 16px; }
+.section-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; border-left: 4px solid #ff6b00; padding-left: 10px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.card { background: #16181f; border-radius: 10px; overflow: hidden; border: 1px solid #232732; cursor: pointer; }
+.card img { width: 100%; height: 215px; object-fit: cover; display: block; background: #1c1f26; }
+.card-body { padding: 10px; }
+.card-title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-sub { font-size: 11px; color: #ff6b00; margin-top: 3px; font-weight: 600; }
+#detail-page { display: none; padding: 14px; }
+.back-btn { background: #1f222a; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 700; margin-bottom: 12px; cursor: pointer; }
+.player-box { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid #2b2f3a; }
+iframe, video { width: 100%; height: 100%; border: none; }
+.now-playing { font-size: 17px; font-weight: 800; margin-top: 12px; }
+.synopsis { font-size: 12px; color: #b0b3b8; margin-top: 6px; line-height: 1.4; }
+.lang-bar { display: flex; gap: 8px; margin: 12px 0; align-items: center; }
+.lang-btn { background: #1c1f26; color: #fff; border: 1px solid #303542; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.lang-btn.active { background: #ff6b00; color: #000; border-color: #ff6b00; }
+.actions { display: flex; gap: 10px; margin-bottom: 16px; }
+.act-btn { flex: 1; background: #16181f; color: #fff; border: 1px solid #2a2e39; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; }
+.act-btn.liked { border-color: #ff6b00; color: #ff6b00; }
+.seasons { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; }
+.season-btn { background: #1c1f26; color: #ccc; border: none; padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.season-btn.active { background: #ff6b00; color: #000; }
+.ep-list { display: flex; flex-direction: column; gap: 10px; }
+.ep-card { display: flex; gap: 12px; background: #16181f; padding: 8px; border-radius: 8px; border: 1px solid #232732; align-items: center; cursor: pointer; }
+.ep-card.playing { border-color: #ff6b00; background: #211914; }
+.ep-thumb { width: 105px; height: 62px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.ep-num { font-size: 11px; color: #ff6b00; font-weight: 800; }
+.ep-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
+.comment-sec { margin-top: 20px; background: #16181f; padding: 12px; border-radius: 10px; }
+.comment-input { display: flex; gap: 8px; margin-top: 8px; }
+.comment-input input { flex: 1; background: #0b0c10; border: 1px solid #2d323e; color: #fff; padding: 9px 12px; border-radius: 6px; font-size: 13px; }
+.comment-input button { background: #ff6b00; color: #000; border: none; padding: 0 14px; border-radius: 6px; font-weight: 800; cursor: pointer; }
+.comment-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #d0d3d8; }
+.c-item { background: #0b0c10; padding: 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+<div class="logo">OTAKU<span>STREAM</span></div>
+<div class="badge">LIVE API</div>
+</div>
+
+<div id="home-page">
+<div class="hero" id="hero-banner">
+<div class="hero-content">
+<div class="hero-tag">★ TOP RATED ANIME</div>
+<div class="hero-title" id="hero-title">Loading...</div>
+<div class="hero-meta" id="hero-meta">Fetching HD Posters via Jikan API...</div>
+<button class="hero-btn" onclick="openAnime(0)">▶ WATCH NOW</button>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">All Anime Series</div>
+<div class="grid" id="anime-grid"></div>
+</div>
+</div>
+
+<div id="detail-page">
+<button class="back-btn" onclick="goHome()">← Back to Home</button>
+<div class="player-box" id="player-container"></div>
+<div class="now-playing" id="ep-title">Episode 1</div>
+<div class="synopsis" id="anime-synopsis"></div>
+
+<div class="lang-bar">
+<span style="font-size:12px; color:#b0b3b8; font-weight:700;">Audio:</span>
+<button class="lang-btn active" onclick="changeLang('Hindi', this)">Hindi</button>
+<button class="lang-btn" onclick="changeLang('Japanese', this)">Japanese</button>
+<button class="lang-btn" onclick="changeLang('English', this)">English</button>
+</div>
+
+<div class="actions">
+<div class="act-btn" id="like-btn" onclick="toggleLike()">👍 Like (<span id="like-count">248</span>)</div>
+<div class="act-btn" onclick="shareShow()">📤 Share</div>
+</div>
+
+<div class="seasons" id="season-tabs"></div>
+<div class="ep-list" id="episode-list"></div>
+
+<div class="comment-sec">
+<div style="font-size:14px; font-weight:700;">Comments</div>
+<div class="comment-input">
+<input type="text" id="c-input" placeholder="Write a comment...">
+<button onclick="addComment()">Post</button>
+</div>
+<div class="comment-list" id="c-list">
+<div class="c-item"><b>AnimeLover:</b> HD posters aur player ekdum mast chal rahe hain! 🔥</div>
+</div>
+</div>
+</div>
+
+<script>
+const myAnimeList = [
+{
+mal_id: 40748,
+seasons: {
+"Season 1": [
+{ num: "EP 1", name: "Official Promo / Episode", links: { Hindi: "https://youtube-nocookie.com", Japanese: "https://youtube-nocookie.com", English: "https://youtube-nocookie.com" } }
+ ],
+"Season 2": [
+{ num: "EP 1", name: "Hidden Inventory", links: { Hindi: "https://youtube-nocookie.com", Japanese: "https://youtube-nocookie.com", English: "https://youtube-nocookie.com" } }
+ ]
+}
+},
+{
+mal_id: 50265,
+seasons: {
+"Season 1": [
+{ num: "EP 1", name: "Operation Strix", links: { Hindi: "https://youtube-nocookie.com", Japanese: "https://youtube-nocookie.com", English: "https://youtube-nocookie.com" } }
+ ]
+}
+},
+{
+mal_id: 20,
+seasons: {
+"Season 1": [
+{ num: "EP 1", name: "Enter: Naruto Uzumaki!", links: { Hindi: "https://youtube-nocookie.com", Japanese: "https://youtube-nocookie.com", English: "https://youtube-nocookie.com" } }
+ ]
+}
+},
+{
+mal_id: 813,
+seasons: {
+"Season 1": [
+{ num: "EP 1", name: "The New Threat", links: { Hindi: "https://youtube-nocookie.com", Japanese: "https://youtube-nocookie.com", English: "https://youtube-nocookie.com" } }
+ ]
+}
+}
+];
+
+let loadedShows = [], currentAnime = 0, currentSeason = "Season 1", currentEpIndex = 0, currentLang = "Hindi", liked = false;
+
+async function initApp() {
+const grid = document.getElementById("anime-grid");
+for (let i = 0; i < myAnimeList.length; i++) {
+try {
+const res = await fetch(https://jikan.moe{myAnimeList[i].mal_id});
+const json = await res.json();
+const data = json.data;
+const showObj = {
+title: data.title_english || data.title,
+poster: data.images.jpg.large_image_url,
+score: data.score || "8.9",
+synopsis: data.synopsis ? data.synopsis.slice(0, 140) + "..." : "",
+seasons: myAnimeList[i].seasons
+};
+loadedShows.push(showObj);
+const idx = loadedShows.length - 1;
+if (idx === 0) {
+document.getElementById("hero-banner").style.backgroundImage = url('${showObj.poster}'); document.getElementById("hero-title").innerText = showObj.title; document.getElementById("hero-meta").innerText =★ ${showObj.score} • Hindi • Japanese • English;
+}
